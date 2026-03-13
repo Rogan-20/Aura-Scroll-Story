@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura | Scroll Story</title>
+    <meta name="description" content="Aura Keyboards. Cinematic Scroll Experience.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <!-- Loader -->
+    <div class="loader">
+        <h1 class="loader-text split-text">AURA</h1>
+        <div class="progress-bar"><div class="progress"></div></div>
+    </div>
+
+    <!-- UI Overlay (Fixed) -->
+    <nav class="navbar">
+        <div class="logo">AURA</div>
+        <div class="scroll-instruction flex items-center">
+            <span class="mouse-icon"></span> SCROLL TO EXPERIENCE
+        </div>
+        <a href="#" class="btn-primary magnetic-item"><span class="btn-text">Pre-order</span></a>
+    </nav>
+
+    <!-- The 1000vh scrolling container. This is what you actually scroll. -->
+    <div class="story-container">
+        
+        <!-- The Pinned Viewport. This stays fixed on screen and acts as the "Movie Canvas". -->
+        <div class="sticky-viewport">
+            
+            <!-- LAYER 0: Background Effects -->
+            <div class="bg-wrapper">
+                <div class="ambient-glow" id="bg-glow"></div>
+            </div>
+
+            <!-- LAYER 1: The Images (The Visual Story) -->
+            <div class="visuals-layer">
+                <!-- Image 1: Hero Keyboard -->
+                <div class="img-container" id="visual-hero">
+                    <img src="assets/hero-dark.png" alt="Hero Keyboard">
+                </div>
+                
+                <!-- Image 2: The Switch (Initially hidden) -->
+                <div class="img-container" id="visual-switch">
+                    <img src="assets/switches.png" alt="Switch Macro">
+                </div>
+
+                <!-- CSS 3D Switch Exploded (Initially hidden) -->
+                <div class="switch-scene" id="visual-exploded">
+                    <div class="part base-plate"></div>
+                    <div class="part bottom-housing"></div>
+                    <div class="part spring"></div>
+                    <div class="part stem"></div>
+                    <div class="part top-housing"></div>
+                    <div class="part keycap"></div>
+                </div>
+
+                <!-- Image 3: The Profile (Initially hidden) -->
+                <div class="img-container" id="visual-profile">
+                    <img src="assets/profile.png" alt="Keyboard Side Profile">
+                </div>
+            </div>
+
+            <!-- LAYER 2: The Text (The Readable Story) -->
+            <div class="text-layer">
+                
+                <!-- Text 1: Hero -->
+                <div class="text-panel center-panel" id="text-1">
+                    <h1 class="giant-text">Type<br>Different.</h1>
+                    <p class="subtitle mt-3">The ultimate cinematic custom experience.</p>
+                </div>
+
+                <!-- Text 2: The Dive -->
+                <div class="text-panel center-panel" id="text-2">
+                    <h2 class="huge-text gradient-text">Look Closer.</h2>
+                    <p class="subtitle mt-3">Every millimeter designed for perfection.</p>
+                </div>
+
+                <!-- Text 3: The Switch -->
+                <div class="text-panel left-panel" id="text-3">
+                    <h2 class="huge-text">Pure<br>Tactility.</h2>
+                    <p class="subtitle mt-3 text-left">Transparent housing. Cyan stems. Factory lubed to mechanical perfection.</p>
+                </div>
+
+                <!-- Text 4: The Anatomy -->
+                <div class="text-panel right-panel" id="text-4">
+                    <h2 class="huge-text text-right">Anatomy<br>of <span class="gradient-text">Silence</span>.</h2>
+                    <ul class="anatomy-list mt-3">
+                        <li id="li-1">Titanium Keycap</li>
+                        <li id="li-2">Glassmorphic Top</li>
+                        <li id="li-3">POM Stem</li>
+                        <li id="li-4">High-Tension Spring</li>
+                        <li id="li-5">Nylon Bottom Housing</li>
+                    </ul>
+                </div>
+
+                <!-- Text 5: The Build -->
+                <div class="text-panel left-panel" id="text-5">
+                    <h2 class="huge-text">Defy Logic.</h2>
+                    <p class="subtitle mt-3 text-left">An incredibly rigid titanium body, impossibly thin.</p>
+                </div>
+
+                <!-- Text 6: CTA -->
+                <div class="text-panel center-panel" id="text-6">
+                    <h1 class="giant-text">Craft Yours.</h1>
+                    <a href="#" class="btn-large magnetic-item mt-5 d-inline-block"><span class="btn-text">Build the Ultimate</span></a>
+                </div>
+
+            </div>
+            
+        </div>
+    </div>
+
+    <!-- GSAP Core -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <!-- GSAP Plugins -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <!-- Custom Script -->
+    <script src="script.js"></script>
+</body>
+</html>

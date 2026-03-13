@@ -1,0 +1,128 @@
+:root {
+    --bg-color: #030303;
+    --text-primary: #ffffff;
+    --text-secondary: #888888;
+    --accent: #8A2BE2; /* Purple */
+    --accent-light: #00e5ff; /* Cyan */
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body { 
+    background-color: var(--bg-color); 
+    color: var(--text-primary); 
+    font-family: 'Outfit', sans-serif; 
+    overflow-x: hidden; 
+    /* Smooth native scrollbar */
+    &::-webkit-scrollbar { width: 8px; }
+    &::-webkit-scrollbar-track { background: var(--bg-color); }
+    &::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+}
+
+/* Utilities */
+.split-text { display: inline-block; }
+.char { display: inline-block; }
+.gradient-text { background: linear-gradient(135deg, #fff, var(--accent-light)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.mt-3 { margin-top: 1.5rem; }
+.mt-5 { margin-top: 3rem; }
+.text-left { text-align: left; }
+.text-right { text-align: right; }
+.d-inline-block { display: inline-block; }
+
+/* Loader */
+.loader { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: #000; z-index: 9999; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+.loader-text { font-size: 3rem; font-weight: 800; letter-spacing: 5px; margin-bottom: 2rem; }
+.progress-bar { width: 300px; height: 2px; background: #222; position: relative; }
+.progress { width: 0%; height: 100%; background: var(--accent-light); position: absolute; left: 0; top: 0; }
+
+/* Overlay UI */
+.navbar { position: fixed; top: 0; left: 0; width: 100vw; height: 100px; padding: 0 5%; display: flex; justify-content: space-between; align-items: center; z-index: 1000; pointer-events: none; }
+.navbar > * { pointer-events: auto; }
+.logo { font-size: 1.5rem; font-weight: 800; letter-spacing: 2px; text-shadow: 0 2px 10px rgba(0,0,0,0.8); }
+.scroll-instruction { font-size: 0.9rem; letter-spacing: 4px; color: var(--text-primary); text-transform: uppercase; border: 1px solid rgba(255,255,255,0.3); padding: 0.5rem 1.5rem; border-radius: 30px; background: rgba(0,0,0,0.5); backdrop-filter: blur(5px); display: flex; align-items: center; gap: 10px; }
+.mouse-icon { width: 15px; height: 25px; border: 2px solid #fff; border-radius: 10px; position: relative; }
+.mouse-icon::after { content: ''; width: 3px; height: 6px; background: #fff; border-radius: 2px; position: absolute; top: 4px; left: 50%; transform: translateX(-50%); animation: mouseScroll 1s infinite alternate;}
+@keyframes mouseScroll { 0% { top: 4px; } 100% { top: 10px; } }
+
+/* Magnetic Buttons */
+.magnetic-item { display: inline-block; cursor: pointer; }
+.btn-primary { background: #fff; color: #000 !important; padding: 0.8rem 2rem; border-radius: 30px; text-decoration: none; font-weight: 600; box-shadow: 0 5px 15px rgba(255,255,255,0.2); }
+.btn-large { background: var(--accent); color: #fff; padding: 1.5rem 4rem; font-size: 1.5rem; border-radius: 50px; text-decoration: none; font-weight: 800; text-transform: uppercase; border: 1px solid transparent; transition: background 0.3s, border 0.3s; }
+.btn-large:hover { background: transparent; border: 1px solid var(--accent); }
+.btn-text { pointer-events: none; display: inline-block; position: relative; z-index: 2; }
+
+
+/* --- THE SCROLL STORY ARCHITECTURE (Apple Scrubber Pattern) --- */
+
+/* The massively tall container that we physically scroll down */
+.story-container {
+    width: 100%;
+    height: 1000vh; /* 10 Viewport Heights of scrolling to unpack the story */
+    position: relative;
+}
+
+/* The Viewport that sticks to the screen while we scroll the massive container */
+.sticky-viewport {
+    position: sticky;
+    top: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background: #000;
+}
+
+/* LAYER 0: Ambient Backgrounds */
+.bg-wrapper { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+.ambient-glow { position: absolute; top: 50%; left: 50%; width: 80vw; height: 80vw; transform: translate(-50%, -50%); background: radial-gradient(circle, rgba(138,43,226,0.2) 0%, rgba(0,0,0,0) 60%); filter: blur(80px); opacity: 0; will-change: opacity, background; }
+
+/* LAYER 1: Visuals (Images and 3D scenes) */
+.visuals-layer { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+.img-container { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; opacity: 0; will-change: transform, opacity, filter; }
+.img-container img { width: 60vw; border-radius: 20px; box-shadow: 0 30px 60px rgba(0,0,0,0.8); object-fit: cover; }
+
+/* The CSS Exploded Switch Layer */
+.switch-scene { position: absolute; top: 50%; left: 25%; transform: translate(-50%, -50%) scale(0.8); width: 400px; height: 600px; display: flex; justify-content: center; opacity: 0; will-change: opacity, transform; z-index: 2; /* Ensure it stays above other visuals when active */}
+.part { position: absolute; bottom: 250px; left: 50%; transform: translateX(-50%); will-change: transform, opacity; }
+
+.base-plate { width: 250px; height: 15px; background: linear-gradient(90deg, #111, #333, #111); border-radius: 5px; box-shadow: 0 20px 40px rgba(0,0,0,1); border-bottom: 2px solid #000; }
+.bottom-housing { width: 140px; height: 70px; background: linear-gradient(135deg, #1a1a1a, #0a0a0a); border-radius: 8px; border: 1px solid #333; box-shadow: 0 10px 30px rgba(0,0,0,0.8); }
+.spring { width: 30px; height: 40px; background: repeating-linear-gradient(0deg, transparent, transparent 4px, #777 5px, #aaa 8px); border-radius: 10px; }
+.stem { width: 50px; height: 50px; background: linear-gradient(135deg, var(--accent-light), #0077aa); border-radius: 5px 5px 0 0; border-top: 2px solid #fff; }
+.stem::before { content: ''; width: 14px; height: 12px; background: #e0faff; position: absolute; top: -12px; border-radius: 2px 2px 0 0; }
+.top-housing { width: 150px; height: 60px; background: rgba(40, 40, 40, 0.4); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 15px 15px 5px 5px; }
+.keycap { width: 180px; height: 80px; background: linear-gradient(180deg, #3a3a3a 0%, #111 90%); border-radius: 18px 18px 25px 25px; box-shadow: 0 20px 40px rgba(0,0,0,0.9); }
+.keycap::after { content: ''; width: 130px; height: 45px; margin-top: 6px; background: linear-gradient(180deg, #252525, #151515); border-radius: 12px; }
+
+
+/* LAYER 2: Text Panels */
+.text-layer { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 10; pointer-events: none; }
+.text-layer > div > a { pointer-events: auto; /* Buttons must be clickable */ }
+.text-panel { position: absolute; opacity: 0; will-change: transform, opacity; padding: 0 5%; width: 100%; }
+
+/* Positioning profiles for text */
+.center-panel { top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; }
+.left-panel { top: 50%; left: 10%; transform: translateY(-50%); max-width: 45vw; }
+.right-panel { top: 50%; right: 10%; transform: translateY(-50%); text-align: right; max-width: 45vw; }
+
+/* Massive Typography */
+.giant-text { font-size: 10vw; line-height: 0.9; text-transform: uppercase; font-weight: 800; text-shadow: 0 10px 30px rgba(0,0,0,0.8); }
+.huge-text { font-size: 7vw; line-height: 1.1; font-weight: 800; text-shadow: 0 10px 30px rgba(0,0,0,0.8); }
+.subtitle { font-size: 1.5rem; color: #ddd; text-shadow: 0 5px 15px rgba(0,0,0,0.8); font-weight: 400; max-width: 600px; margin-left: auto; margin-right: auto;}
+.text-left { margin-left: 0; margin-right: auto;}
+
+/* Anatomy List details */
+.anatomy-list { list-style: none; text-align: right; padding: 0; }
+.anatomy-list li { font-size: 1.8rem; margin-bottom: 1rem; color: #444; font-weight: 600; transition: color 0.3s ease; }
+.anatomy-list li.active { color: var(--text-primary); text-shadow: 0 0 10px var(--accent-light); }
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .giant-text { font-size: 15vw; }
+    .huge-text { font-size: 12vw; }
+    .img-container img { width: 90vw; }
+    .left-panel, .right-panel { left: 5%; right: 5%; max-width: 90vw; text-align: center; }
+    .text-left { margin-left: auto; }
+    .scroll-instruction { display: none; }
+    .switch-scene { left: 50%; top: 30%; transform: translate(-50%, -50%) scale(0.6); }
+    .anatomy-list { text-align: center; margin-top: 60vh; /* Push under switch on mobile */ }
+}
